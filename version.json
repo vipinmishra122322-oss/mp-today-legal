@@ -1,0 +1,5 @@
+{
+  "version": "1.0.1",
+  "build": 2,
+  "notes": "Expanded hyper-local MP district & tehsil news coverage (Patrika 55-district network + Village -> Tehsil -> District fallback), local area badges, and branded WhatsApp news card image sharing."
+}
