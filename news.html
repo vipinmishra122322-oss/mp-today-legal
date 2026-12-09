@@ -223,9 +223,21 @@
 
       function expandUrl(u) {
         if (!u) return '';
-        if (u.indexOf('*w') === 0) return 'https://www.' + u.slice(2);
-        if (u.indexOf('*s') === 0) return 'https://' + u.slice(2);
-        if (u.indexOf('*h') === 0) return 'http://' + u.slice(2);
+        var prefixes = [
+          ['*b', 'https://www.bhaskar.com/local/mp/'],
+          ['*p', 'https://www.patrika.com/'],
+          ['*a', 'https://www.amarujala.com/'],
+          ['*v', 'https://vindhyatimes.in/'],
+          ['*g', 'https://news.google.com/rss/articles/'],
+          ['*w', 'https://www.'],
+          ['*s', 'https://'],
+          ['*h', 'http://']
+        ];
+        for (var i = 0; i < prefixes.length; i++) {
+          if (u.indexOf(prefixes[i][0]) === 0) {
+            return prefixes[i][1] + u.slice(prefixes[i][0].length);
+          }
+        }
         return u;
       }
 
