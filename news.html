@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MP TODAY — Read News in App</title>
+  <meta name="description" content="Read breaking Madhya Pradesh news in Hindi &amp; English directly inside MP TODAY app." />
+  <style>
+    :root {
+      --primary: #C62828;
+      --primary-dark: #8E0000;
+      --bg: #FAF6F5;
+      --card: #FFFFFF;
+      --text: #1B1616;
+      --muted: #5F5454;
+      --border: #EEDDDD;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0 0 40px;
+      line-height: 1.6;
+    }
+    .topbar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 900;
+      font-size: 16px;
+    }
+    .brand-pill {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .nav-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .container {
+      max-width: 680px;
+      margin: 22px auto 0;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(198, 40, 40, 0.08);
+    }
+    .thumb-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #B71C1C, #1A1A2E);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb-fallback {
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+    .body {
+      padding: 20px;
+    }
+    .meta {
+      display: inline-block;
+      background: #FFEBEE;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 22px;
+      line-height: 1.35;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+    .excerpt {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .btn-secondary {
+      background: #FFF5F5;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+    .footer a { color: var(--primary); text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-pill">MP TODAY</span>
+        <span>Madhya Pradesh Live</span>
+      </a>
+      <a class="nav-link" href="contact.html">Contact Us</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card">
+      <div class="thumb-wrap" id="thumbWrap">
+        <div class="thumb-fallback" id="thumbFallback">MP TODAY</div>
+      </div>
+      <div class="body">
+        <span class="meta" id="sourceBadge">MP TODAY • Breaking News</span>
+        <h1 id="headline">MP TODAY — मध्य प्रदेश की ताज़ा खबरें</h1>
+        <p class="excerpt" id="excerpt">
+          MP TODAY ऐप में अपने जिले, तहसील व ग्राम पंचायत की पूरी खबर पढ़ें।
+        </p>
+
+        <a class="btn btn-primary" id="openAppBtn" href="https://play.google.com/store/apps/details?id=com.mptoday.app">
+          MP TODAY ऐप में यह खबर खोलें / Open in App
+        </a>
+        <a class="btn btn-secondary" id="playStoreBtn" href="https://play.google.com/store/apps/details?id=com.mptoday.app">
+          Google Play से ऐप इंस्टॉल करें
+        </a>
+        <a class="btn btn-outline" id="sourceBtn" href="index.html" style="display:none;" rel="noopener">
+          मूल रिपोर्ट वेबसाइट पर पढ़ें / Read Original Source
+        </a>
+      </div>
+    </article>
+
+    <div class="footer">
+      &copy; 2026 Future M &bull; <a href="index.html">Home</a> &bull; <a href="contact.html">Contact Us</a> &bull; <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.mptoday.app';
+      var params = new URLSearchParams(window.location.search);
+      var rawN = params.get('n');
+      var payload = null;
+
+      if (rawN) {
+        try {
+          var b64 = rawN.replace(/-/g, '+').replace(/_/g, '/');
+          while (b64.length % 4) b64 += '=';
+          var binary = atob(b64);
+          var bytes = new Uint8Array(binary.length);
+          for (var i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+          var jsonStr = new TextDecoder('utf-8').decode(bytes);
+          payload = JSON.parse(jsonStr);
+        } catch (e) {
+          payload = null;
+        }
+      } else if (params.get('t')) {
+        payload = {
+          t: params.get('t'),
+          u: params.get('u'),
+          i: params.get('i'),
+          s: params.get('s'),
+          x: params.get('x')
+        };
+      }
+
+      if (payload && payload.t) {
+        document.title = payload.t + ' — MP TODAY';
+        document.getElementById('headline').textContent = payload.t;
+        if (payload.x) {
+          document.getElementById('excerpt').textContent = payload.x;
+        }
+        if (payload.s) {
+          document.getElementById('sourceBadge').textContent = payload.s + ' • MP TODAY';
+        }
+        if (payload.i && /^https?:\/\//i.test(payload.i)) {
+          var fallback = document.getElementById('thumbFallback');
+          var wrap = document.getElementById('thumbWrap');
+          var img = document.createElement('img');
+          img.src = payload.i;
+          img.alt = payload.t;
+          img.onerror = function () {
+            if (img.parentNode) img.parentNode.removeChild(img);
+            if (fallback) fallback.style.display = 'block';
+          };
+          if (fallback) fallback.style.display = 'none';
+          wrap.appendChild(img);
+        }
+        if (payload.u && /^https?:\/\//i.test(payload.u)) {
+          var sBtn = document.getElementById('sourceBtn');
+          sBtn.href = payload.u;
+          sBtn.style.display = 'block';
+        }
+      }
+
+      var qPart = rawN ? ('?n=' + encodeURIComponent(rawN)) : window.location.search;
+      var intentUrl =
+        'intent://news' +
+        qPart +
+        '#Intent;scheme=mptoday;package=com.mptoday.app;S.browser_fallback_url=' +
+        encodeURIComponent(PLAY_URL) +
+        ';end';
+      document.getElementById('openAppBtn').href = intentUrl;
+    })();
+  </script>
+</body>
+</html>

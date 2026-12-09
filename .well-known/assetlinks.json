@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.mptoday.app",
+      "sha256_cert_fingerprints": [
+        "9F:16:7C:86:A2:3F:AD:7A:0B:52:DD:05:B9:3F:0D:07:EF:DB:E3:BB:09:62:84:49:7C:A6:CF:54:6A:A8:0D:BF"
+      ]
+    }
+  }
+]
