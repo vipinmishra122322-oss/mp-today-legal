@@ -4,7 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MP TODAY — Read News in App</title>
-  <meta name="description" content="Read breaking Madhya Pradesh news in Hindi &amp; English directly inside MP TODAY app." />
+  <meta name="description" content="मध्य प्रदेश के सभी 55 जिलों, तहसीलों व ग्राम पंचायतों की ताज़ा खबरें MP TODAY ऐप में पढ़ें।" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="MP TODAY" />
+  <meta property="og:title" content="MP TODAY — मध्य प्रदेश लाइव न्यूज़" />
+  <meta property="og:description" content="पूरी खबर और वीडियो देखने के लिए MP TODAY ऐप में खोलें।" />
+  <meta property="og:image" content="https://vipinmishra122322-oss.github.io/mp-today-legal/share-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://vipinmishra122322-oss.github.io/mp-today-legal/share-banner.jpg" />
   <style>
     :root {
       --primary: #C62828;
@@ -194,34 +201,57 @@
   </main>
 
   <script>
-    (function () {
+    (async function () {
       var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.mptoday.app';
-      var params = new URLSearchParams(window.location.search);
+      var q = window.location.search || '';
+      var intentUrl =
+        'intent://news' +
+        q +
+        '#Intent;scheme=mptoday;package=com.mptoday.app;S.browser_fallback_url=' +
+        encodeURIComponent(PLAY_URL) +
+        ';end';
+      document.getElementById('openAppBtn').href = intentUrl;
+
+      function b64ToBytes(raw) {
+        var b64 = raw.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        var binary = atob(b64);
+        var bytes = new Uint8Array(binary.length);
+        for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return bytes;
+      }
+
+      function expandUrl(u) {
+        if (!u) return '';
+        if (u.indexOf('*w') === 0) return 'https://www.' + u.slice(2);
+        if (u.indexOf('*s') === 0) return 'https://' + u.slice(2);
+        if (u.indexOf('*h') === 0) return 'http://' + u.slice(2);
+        return u;
+      }
+
+      var params = new URLSearchParams(q);
+      var rawZ = params.get('z');
       var rawN = params.get('n');
       var payload = null;
 
-      if (rawN) {
-        try {
-          var b64 = rawN.replace(/-/g, '+').replace(/_/g, '/');
-          while (b64.length % 4) b64 += '=';
-          var binary = atob(b64);
-          var bytes = new Uint8Array(binary.length);
-          for (var i = 0; i < binary.length; i++) {
-            bytes[i] = binary.charCodeAt(i);
-          }
-          var jsonStr = new TextDecoder('utf-8').decode(bytes);
-          payload = JSON.parse(jsonStr);
-        } catch (e) {
-          payload = null;
+      try {
+        if (rawZ && typeof DecompressionStream !== 'undefined') {
+          var ds = new DecompressionStream('deflate-raw');
+          var buf = await new Response(new Blob([b64ToBytes(rawZ)]).stream().pipeThrough(ds)).arrayBuffer();
+          payload = JSON.parse(new TextDecoder('utf-8').decode(buf));
+        } else if (rawN) {
+          payload = JSON.parse(new TextDecoder('utf-8').decode(b64ToBytes(rawN)));
+        } else if (params.get('t')) {
+          payload = {
+            t: params.get('t'),
+            u: params.get('u'),
+            i: params.get('i'),
+            s: params.get('s'),
+            x: params.get('x')
+          };
         }
-      } else if (params.get('t')) {
-        payload = {
-          t: params.get('t'),
-          u: params.get('u'),
-          i: params.get('i'),
-          s: params.get('s'),
-          x: params.get('x')
-        };
+      } catch (e) {
+        payload = null;
       }
 
       if (payload && payload.t) {
@@ -233,11 +263,12 @@
         if (payload.s) {
           document.getElementById('sourceBadge').textContent = payload.s + ' • MP TODAY';
         }
-        if (payload.i && /^https?:\/\//i.test(payload.i)) {
+        var imgUrl = expandUrl(payload.i);
+        if (imgUrl && /^https?:\/\//i.test(imgUrl)) {
           var fallback = document.getElementById('thumbFallback');
           var wrap = document.getElementById('thumbWrap');
           var img = document.createElement('img');
-          img.src = payload.i;
+          img.src = imgUrl;
           img.alt = payload.t;
           img.onerror = function () {
             if (img.parentNode) img.parentNode.removeChild(img);
@@ -246,21 +277,13 @@
           if (fallback) fallback.style.display = 'none';
           wrap.appendChild(img);
         }
-        if (payload.u && /^https?:\/\//i.test(payload.u)) {
+        var srcUrl = expandUrl(payload.u);
+        if (srcUrl && /^https?:\/\//i.test(srcUrl)) {
           var sBtn = document.getElementById('sourceBtn');
-          sBtn.href = payload.u;
+          sBtn.href = srcUrl;
           sBtn.style.display = 'block';
         }
       }
-
-      var qPart = rawN ? ('?n=' + encodeURIComponent(rawN)) : window.location.search;
-      var intentUrl =
-        'intent://news' +
-        qPart +
-        '#Intent;scheme=mptoday;package=com.mptoday.app;S.browser_fallback_url=' +
-        encodeURIComponent(PLAY_URL) +
-        ';end';
-      document.getElementById('openAppBtn').href = intentUrl;
     })();
   </script>
 </body>
