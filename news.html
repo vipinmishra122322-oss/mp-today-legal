@@ -246,13 +246,30 @@
       var rawN = params.get('n');
       var payload = null;
 
+      function parseDecodedText(text) {
+        if (!text) return null;
+        if (text.charAt(0) === '{') return JSON.parse(text);
+        var parts = text.split('\n');
+        if (parts.length < 2) return null;
+        return {
+          u: parts[0],
+          t: parts[1],
+          s: parts[2] || '',
+          c: parts[3] || '',
+          d: parts[4] || '',
+          l: parts[5] || '',
+          m: parts[6] || '',
+          i: parts[7] || ''
+        };
+      }
+
       try {
         if (rawZ && typeof DecompressionStream !== 'undefined') {
           var ds = new DecompressionStream('deflate-raw');
           var buf = await new Response(new Blob([b64ToBytes(rawZ)]).stream().pipeThrough(ds)).arrayBuffer();
-          payload = JSON.parse(new TextDecoder('utf-8').decode(buf));
+          payload = parseDecodedText(new TextDecoder('utf-8').decode(buf));
         } else if (rawN) {
-          payload = JSON.parse(new TextDecoder('utf-8').decode(b64ToBytes(rawN)));
+          payload = parseDecodedText(new TextDecoder('utf-8').decode(b64ToBytes(rawN)));
         } else if (params.get('t')) {
           payload = {
             t: params.get('t'),
